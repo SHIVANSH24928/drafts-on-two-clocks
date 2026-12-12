@@ -4,6 +4,8 @@ Exact, cache-owning continuous-batching inference engine for **Qwen2.5-1.5B FP16
 
 ![Drafts on Two Clocks — Colab T4 Benchmark & Stress Summary](results/results_overview.png)
 
+- **Animated Execution Explainer:** [results/two-clocks-explainer.gif](results/two-clocks-explainer.gif) (real T4 Pressure replay & scoreboard)
+
 ## Summary Results (Tesla T4)
 
 All results below were measured on hosted Colab `Tesla T4` (`torch 2.12.0+cu126`, `transformers 5.15.1`, `100%` greedy token-for-token oracle parity across every request and trial):
