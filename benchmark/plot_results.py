@@ -251,9 +251,9 @@ def main() -> None:
     )
     ax.set_xticks(xc)
     ax.set_xticklabels([x[0] for x in public_items], fontsize=8.4)
-    ax.set_ylabel("Measured Public Practice Score (/70)")
+    ax.set_ylabel("Projected Single-Trial Practice Score (/70)")
     ax.set_ylim(0, 92)
-    ax.set_title("C. Why Math SDPA Wins: Exactness Without Fallback Latency\nburst_s2_r3 Default FP16 SDPA Flips pos=2 (0.0156 margin) & pos=4 (0.0 tie)")
+    ax.set_title("C. Why Math SDPA Wins: Exactness Without Fallback Latency (1-Trial Proj.)\nburst_s2_r3 Default FP16 SDPA Flips pos=2 (0.0156 margin) & pos=4 (0.0 tie)")
     ax.grid(axis="y", alpha=0.25)
 
     # --- Panel D: Pressure Steady-Stream Token Commit Timeline (s0) ---
