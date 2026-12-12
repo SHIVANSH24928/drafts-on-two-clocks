@@ -1,0 +1,211 @@
+{
+  "environment": {
+    "gpu": "Tesla T4",
+    "torch": "2.12.0+cu126",
+    "transformers": "5.15.1",
+    "target_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "near_tie_margin": 0.0
+  },
+  "trace": "burst_s2",
+  "r3_b1_margins": [
+    {
+      "pos": 0,
+      "top1_id": 9289,
+      "top2_id": 4426,
+      "top1_logit": 21.578125,
+      "top2_logit": 20.234375,
+      "margin": 1.34375,
+      "greedy_id": 9289
+    },
+    {
+      "pos": 1,
+      "top1_id": 323,
+      "top2_id": 11,
+      "top1_logit": 23.828125,
+      "top2_logit": 23.1875,
+      "margin": 0.640625,
+      "greedy_id": 323
+    },
+    {
+      "pos": 2,
+      "top1_id": 11469,
+      "top2_id": 5646,
+      "top1_logit": 20.0625,
+      "top2_logit": 20.046875,
+      "margin": 0.015625,
+      "greedy_id": 11469
+    },
+    {
+      "pos": 3,
+      "top1_id": 279,
+      "top2_id": 264,
+      "top1_logit": 21.546875,
+      "top2_logit": 20.390625,
+      "margin": 1.15625,
+      "greedy_id": 279
+    }
+  ],
+  "baseline": {
+    "exact_fraction": 1.0,
+    "makespan_ms": 28623.207105000005,
+    "p95_ttft_ms": 21656.1938990001,
+    "peak_allocated_mib": 3080.0986328125
+  },
+  "sweep": [
+    {
+      "near_tie_margin": 0.0,
+      "summary": {
+        "exact_fraction": 0.9583333333333334,
+        "makespan_ms": 10698.475750999933,
+        "p95_ttft_ms": 6218.945538999971,
+        "peak_allocated_mib": 3267.35498046875
+      },
+      "evaluation": {
+        "eligible": false,
+        "points": 0.0,
+        "primary_metric": "p95_ttft_ms",
+        "primary_ratio": 0.2872,
+        "makespan_ratio": 0.3738,
+        "ttft_ratio": 0.2872
+      },
+      "batched_decode_tokens": 642,
+      "fallback_count": 0,
+      "mismatches": [
+        {
+          "request_id": "burst_s2_r3",
+          "pos": 2,
+          "got": 5646,
+          "exp": 11469
+        }
+      ]
+    },
+    {
+      "near_tie_margin": 0.05,
+      "summary": {
+        "exact_fraction": 0.9583333333333334,
+        "makespan_ms": 10793.356698000025,
+        "p95_ttft_ms": 6004.785477000067,
+        "peak_allocated_mib": 3267.35595703125
+      },
+      "evaluation": {
+        "eligible": false,
+        "points": 0.0,
+        "primary_metric": "p95_ttft_ms",
+        "primary_ratio": 0.2773,
+        "makespan_ratio": 0.3771,
+        "ttft_ratio": 0.2773
+      },
+      "batched_decode_tokens": 642,
+      "fallback_count": 16,
+      "mismatches": [
+        {
+          "request_id": "burst_s2_r3",
+          "pos": 4,
+          "got": 1790,
+          "exp": 501
+        }
+      ]
+    },
+    {
+      "near_tie_margin": 0.1,
+      "summary": {
+        "exact_fraction": 0.9583333333333334,
+        "makespan_ms": 10672.695135000027,
+        "p95_ttft_ms": 6476.062831000061,
+        "peak_allocated_mib": 3267.35595703125
+      },
+      "evaluation": {
+        "eligible": false,
+        "points": 0.0,
+        "primary_metric": "p95_ttft_ms",
+        "primary_ratio": 0.299,
+        "makespan_ratio": 0.3729,
+        "ttft_ratio": 0.299
+      },
+      "batched_decode_tokens": 642,
+      "fallback_count": 21,
+      "mismatches": [
+        {
+          "request_id": "burst_s2_r3",
+          "pos": 4,
+          "got": 1790,
+          "exp": 501
+        }
+      ]
+    },
+    {
+      "near_tie_margin": 0.25,
+      "summary": {
+        "exact_fraction": 0.9583333333333334,
+        "makespan_ms": 11900.691639,
+        "p95_ttft_ms": 7652.363037000012,
+        "peak_allocated_mib": 3267.35595703125
+      },
+      "evaluation": {
+        "eligible": false,
+        "points": 0.0,
+        "primary_metric": "p95_ttft_ms",
+        "primary_ratio": 0.3534,
+        "makespan_ratio": 0.4158,
+        "ttft_ratio": 0.3534
+      },
+      "batched_decode_tokens": 642,
+      "fallback_count": 36,
+      "mismatches": [
+        {
+          "request_id": "burst_s2_r3",
+          "pos": 4,
+          "got": 1790,
+          "exp": 501
+        }
+      ]
+    },
+    {
+      "near_tie_margin": 0.5,
+      "summary": {
+        "exact_fraction": 0.9583333333333334,
+        "makespan_ms": 12871.712226,
+        "p95_ttft_ms": 8678.341559000071,
+        "peak_allocated_mib": 3267.35595703125
+      },
+      "evaluation": {
+        "eligible": false,
+        "points": 0.0,
+        "primary_metric": "p95_ttft_ms",
+        "primary_ratio": 0.4007,
+        "makespan_ratio": 0.4497,
+        "ttft_ratio": 0.4007
+      },
+      "batched_decode_tokens": 642,
+      "fallback_count": 66,
+      "mismatches": [
+        {
+          "request_id": "burst_s2_r3",
+          "pos": 4,
+          "got": 1790,
+          "exp": 501
+        }
+      ]
+    },
+    {
+      "near_tie_margin": 1.0,
+      "summary": {
+        "exact_fraction": 1.0,
+        "makespan_ms": 14195.033671999909,
+        "p95_ttft_ms": 10031.379953999956,
+        "peak_allocated_mib": 3267.35595703125
+      },
+      "evaluation": {
+        "eligible": true,
+        "points": 20.0,
+        "primary_metric": "p95_ttft_ms",
+        "primary_ratio": 0.4632,
+        "makespan_ratio": 0.4959,
+        "ttft_ratio": 0.4632
+      },
+      "batched_decode_tokens": 642,
+      "fallback_count": 103,
+      "mismatches": []
+    }
+  ]
+}
