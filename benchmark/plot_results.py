@@ -203,56 +203,56 @@ def main() -> None:
     ax.grid(axis="y", alpha=0.25)
     ax.legend(loc="upper center", fontsize=7.2, framealpha=0.95, ncol=2)
 
-    # --- Panel C: Exactness Engineering Comparison (Default FP16 vs Guard vs Math SDPA) ---
+    # --- Panel C: Exactness & Public Practice Latency Trade-Off (Measured Candidates) ---
     ax = axes[1, 0]
-    sweep_map = {e["name"]: e for e in tune["burst_s2_sweep"]}
     cand_map = {c["name"]: c for c in tune["public_candidates"]}
-    items = [
-        ("FP16 m=0.0\n(No Guard)", False, sweep_map["fp16_m0.0"] if "fp16_m0.0" in sweep_map else None, None),
-        ("FP32 Matmul\nm=0.0", False, sweep_map["fp32acc_m0.0"], None),
-        ("FP16 Guard\nm=1.0 Base", True, None, cand_map["fp16_m1.0_base"]),
-        ("FP16 Guard\nm=0.7 Base", True, None, cand_map["fp16_m0.7"]),
-        ("Math SDPA\nm=0.25 Guard", True, None, cand_map["sdpa_math_m0.25"]),
-        ("Math SDPA\nm=0.0 (Final)", True, None, cand_map["sdpa_math_m0.0"]),
+    public_items = [
+        ("FP16 m=1.0\nSkip-h64", cand_map["fp16_m1.0_skip_h64"]),
+        ("FP16 m=1.0\nBase Guard", cand_map["fp16_m1.0_base"]),
+        ("FP16 m=0.7\nGuard", cand_map["fp16_m0.7"]),
+        ("Math SDPA\nm=0.25 Guard", cand_map["sdpa_math_m0.25"]),
+        ("Math SDPA\nm=0.0 (Final)", cand_map["sdpa_math_m0.0"]),
     ]
-    # Note: burst_s2_diag had fp16 m=0.0 ratio 0.2872 if needed, else plot burst_s2 & public tune together.
-    diag = json.loads((RESULTS_DIR / "burst_s2_diag.json").read_text(encoding="utf-8"))
-    xc = np.arange(len(items))
+    xc = np.arange(len(public_items))
     bar_vals = []
     bar_lbls = []
     bar_cols = []
-    for label, exact, sw_entry, pub_entry in items:
-        if pub_entry is not None:
-            pts = pub_entry["projected_score_70"]
-            fbs = pub_entry["workloads"]["pressure"]["telemetry"]["fallback_count"]
-            gap = pub_entry["workloads"]["pressure"]["summary"]["p95_worst_gap_ms"]
-            bar_vals.append(pts)
-            bar_cols.append(c_exact if pts >= 69.9 else c_opt)
-            bar_lbls.append(f"{pts:.2f}/70\n{gap:.0f}ms | {fbs}fb")
-        else:
-            src = diag["sweep"][0] if "FP16 m=0.0" in label else sw_entry
-            fbs = src["telemetry"]["fallback_count"] if "telemetry" in src else src["fallback_count"]
-            bar_vals.append(30.0 if src["summary"]["exact_fraction"] == 1.0 else 0.0)
-            bar_cols.append("#fca5a5")
-            bar_lbls.append(f"23/24 FAIL\n0.0 pts | {fbs}fb")
+    for label, pub_entry in public_items:
+        pts = pub_entry["projected_score_70"]
+        fbs = pub_entry["workloads"]["pressure"]["telemetry"]["fallback_count"]
+        gap = pub_entry["workloads"]["pressure"]["summary"]["p95_worst_gap_ms"]
+        bar_vals.append(pts)
+        bar_cols.append(c_exact if pts >= 69.9 else c_opt)
+        bar_lbls.append(f"{pts:.2f}/70\n{gap:.0f}ms | {fbs}fb")
 
-    bars_c = ax.bar(xc, bar_vals, width=0.58, color=bar_cols, edgecolor="#334155", linewidth=0.7)
+    bars_c = ax.bar(xc, bar_vals, width=0.55, color=bar_cols, edgecolor="#334155", linewidth=0.7)
     for bar, txt, val in zip(bars_c, bar_lbls, bar_vals):
         ax.text(
             bar.get_x() + bar.get_width() / 2.0,
-            max(val + 3.0, 2.5),
+            val + 2.2,
             txt,
             ha="center",
             va="bottom",
-            fontsize=7.3,
+            fontsize=7.4,
             fontweight="bold" if val >= 69.9 else "normal",
-            color="#991b1b" if val == 0 else "#0f172a",
+            color="#065f46" if val >= 69.9 else "#0f172a",
         )
     ax.axhline(70.0, color="#047857", linestyle=":", linewidth=1.2)
+    ax.text(
+        0.02,
+        0.95,
+        "Excluded before public runs: FP16 m=0.0 & FP32 Matmul m=0.0 failed burst_s2 (23/24 exact, 0/20 stress).",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=7.3,
+        color="#991b1b",
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="#fef2f2", edgecolor="#fca5a5", linewidth=0.8),
+    )
     ax.set_xticks(xc)
-    ax.set_xticklabels([x[0] for x in items], fontsize=8.3)
-    ax.set_ylabel("Projected Public Score (/70)")
-    ax.set_ylim(0, 86)
+    ax.set_xticklabels([x[0] for x in public_items], fontsize=8.4)
+    ax.set_ylabel("Measured Public Practice Score (/70)")
+    ax.set_ylim(0, 92)
     ax.set_title("C. Why Math SDPA Wins: Exactness Without Fallback Latency\nburst_s2_r3 Default FP16 SDPA Flips pos=2 (0.0156 margin) & pos=4 (0.0 tie)")
     ax.grid(axis="y", alpha=0.25)
 
@@ -268,7 +268,7 @@ def main() -> None:
         med_trial = trials_sorted[len(trials_sorted) // 2]
         times_ms = med_trial["commit_ms"]["s0"]
         times_s = np.array(times_ms) / 1000.0
-        worst_gap = max(times_ms[0], *(b - a for a, b in zip(times_ms, times_ms[1:])))
+        worst_gap = max(b - a for a, b in zip(times_ms, times_ms[1:]))
         mk_s = max(v[-1] for v in med_trial["commit_ms"].values()) / 1000.0
         toks = np.arange(1, len(times_s) + 1)
         ax.plot(
@@ -283,7 +283,7 @@ def main() -> None:
 
     ax.set_xlabel("Wall-Clock Time (s)")
     ax.set_ylabel("Committed Output Tokens (Steady Stream s0)")
-    ax.set_title("D. Live Pressure Timeline (s0 Under Delayed 768-Tok Prefill Interference)\nMath-SDPA Batched Decode Eliminates Prefill Stalls Without B=1 Fallbacks")
+    ax.set_title("D. Live Pressure Timeline (s0 Under Delayed 768-Tok Prefill Interference)\nMath-SDPA Batched Decode Reduces Prefill Stalls Without B=1 Fallbacks")
     ax.grid(True, alpha=0.25)
     ax.legend(loc="lower right", fontsize=7.6, framealpha=0.94)
 
